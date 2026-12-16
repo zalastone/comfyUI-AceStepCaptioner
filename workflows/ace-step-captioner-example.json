@@ -1,0 +1,87 @@
+{
+  "last_node_id": 3,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadAudio",
+      "pos": [40, 120],
+      "size": [320, 82],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {"name": "audio", "type": "COMBO", "widget": {"name": "audio"}}
+      ],
+      "outputs": [
+        {"name": "AUDIO", "type": "AUDIO", "links": [1]}
+      ],
+      "properties": {"Node name for S&R": "LoadAudio"},
+      "widgets_values": ["your-audio.mp3"]
+    },
+    {
+      "id": 2,
+      "type": "AceStepCaptioner",
+      "pos": [430, 100],
+      "size": [420, 330],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {"name": "audio", "type": "AUDIO", "link": 1},
+        {"name": "model", "type": "COMBO", "widget": {"name": "model"}},
+        {"name": "llama_server_path", "type": "STRING", "widget": {"name": "llama_server_path"}},
+        {"name": "prompt", "type": "STRING", "widget": {"name": "prompt"}},
+        {"name": "audio_path", "type": "STRING", "widget": {"name": "audio_path"}, "link": null},
+        {"name": "max_tokens", "type": "INT", "widget": {"name": "max_tokens"}},
+        {"name": "temperature", "type": "FLOAT", "widget": {"name": "temperature"}},
+        {"name": "top_k", "type": "INT", "widget": {"name": "top_k"}},
+        {"name": "seed", "type": "INT", "widget": {"name": "seed"}},
+        {"name": "ctx_size", "type": "INT", "widget": {"name": "ctx_size"}},
+        {"name": "n_gpu_layers", "type": "INT", "widget": {"name": "n_gpu_layers"}},
+        {"name": "max_audio_seconds", "type": "FLOAT", "widget": {"name": "max_audio_seconds"}},
+        {"name": "unload_after_use", "type": "BOOLEAN", "widget": {"name": "unload_after_use"}}
+      ],
+      "outputs": [
+        {"name": "caption", "type": "STRING", "links": []},
+        {"name": "tags", "type": "STRING", "links": []},
+        {"name": "full_description", "type": "STRING", "links": []}
+      ],
+      "properties": {"Node name for S&R": "AceStepCaptioner"},
+      "widgets_values": [
+        "acestep-captioner-Q4_K_M.gguf",
+        "auto",
+        "*Task* Describe this audio in detail",
+        "",
+        400,
+        0.0,
+        1,
+        4242,
+        8192,
+        99,
+        240.0,
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "type": "MarkdownNote",
+      "pos": [430, 470],
+      "size": [420, 150],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Pick an audio file in Load Audio, then Queue. Outputs: **caption** (first sentence), **tags** (heuristic style list), **full_description** (raw model text, up to ~400 tokens). Defaults are greedy/reference (temp 0, top_k 1). The server stays warm between runs; tick unload_after_use to free VRAM. Models are discovered in ComfyUI/models/ace-step-captioner/ and C:\\\\Users\\\\lelya\\\\Bigroom\\\\llm-models\\\\ace-step-caption/."
+      ]
+    }
+  ],
+  "links": [[1, 1, 0, 2, 0, "AUDIO"]],
+  "groups": [],
+  "config": {},
+  "extra": {"ds": {"scale": 1, "offset": [0, 0]}},
+  "version": 0.4
+}

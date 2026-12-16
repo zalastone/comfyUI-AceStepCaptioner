@@ -1,0 +1,4 @@
+# No hard dependencies: torch + numpy ship with ComfyUI, and the node
+# falls back to stdlib `wave` if soundfile is missing.
+# soundfile only improves audio_path decoding (mp3/flac) - uncomment to install:
+# soundfile
